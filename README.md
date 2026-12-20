@@ -20,12 +20,13 @@ A curated marketplace of plugins for [Claude Code](https://docs.anthropic.com/en
 
 ### marevol
 
-A comprehensive Claude Code plugin providing 13 specialized agents and 8 development workflow skills for software engineering teams. Agents are model-tuned: deep-reasoning roles use Opus, code/document generation roles use Sonnet.
+A comprehensive Claude Code plugin providing 14 specialized agents and 8 development workflow skills for software engineering teams. Agents are model-tuned: second opinions use Fable, deep-reasoning roles use Opus, code/document generation roles use Sonnet.
 
 #### Agents
 
 | Agent | Model | Description |
 |---|---|---|
+| **advisor** | fable | Second opinion on a design or a change before it is acted on |
 | **code-investigator** | sonnet | Map architecture, call graphs, and conventions in existing codebases |
 | **solution-architect** | opus | System design, architecture planning, and technology selection |
 | **backend-engineer** | sonnet | Server-side development across multiple languages and frameworks |
@@ -65,7 +66,7 @@ claude-code-plugins/
 │   └── marevol/
 │       ├── .claude-plugin/
 │       │   └── plugin.json       # Plugin configuration
-│       ├── agents/               # 13 specialized agent definitions
+│       ├── agents/               # 14 specialized agent definitions
 │       ├── skills/               # 8 development workflow skills
 │       └── README.md             # Plugin documentation
 ├── LICENSE                       # Apache License 2.0
