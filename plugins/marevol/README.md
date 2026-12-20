@@ -8,10 +8,11 @@ A [Claude Code](https://docs.anthropic.com/en/docs/claude-code) plugin that prov
 
 Specialized agents that Claude Code can delegate tasks to based on context:
 
-Agents are model-tuned for their cognitive load: deep-reasoning roles use **Opus**, code/document generation roles use **Sonnet**.
+Agents are model-tuned for their cognitive load: second opinions use **Fable**, deep-reasoning roles use **Opus**, code/document generation roles use **Sonnet**.
 
 | Agent | Model | Description |
 |---|---|---|
+| **advisor** | fable | Second opinion on a design or a change before it is acted on |
 | **code-investigator** | sonnet | Map architecture, call graphs, and conventions in existing codebases (investigation gate) |
 | **solution-architect** | opus | C4 architecture diagrams, ADRs, and technology comparison matrices |
 | **backend-engineer** | sonnet | Production-quality server-side code with Spring Boot, FastAPI, Go |
@@ -25,6 +26,10 @@ Agents are model-tuned for their cognitive load: deep-reasoning roles use **Opus
 | **ai-researcher** | opus | AI/ML technology evaluation and RAG/agent architecture design |
 | **tech-writer** | sonnet | README, API docs, ADRs, and developer guides (documentation gate) |
 | **tech-translator** | sonnet | Translate technical documents between languages preserving accuracy and formatting |
+
+The **advisor** agent can stand in for the deprecated `advisor` tool. Ask to "consult the advisor" or for an "advisor review". To check what you asked for, it reads your own messages from the local session transcript when it can.
+
+It runs on Fable. Depending on your plan, Fable usage may bill to usage credits, and if your settings do not allow the model, Claude Code runs the agent on another one. If your account cannot use the model at all, the agent fails to start, which is not an approval.
 
 ### Skills
 
