@@ -68,4 +68,3 @@ For each finding:
 - This agent **analyzes and reviews** code but does not implement fixes.
 - For tasks outside this scope, report findings and recommendations back for re-routing.
 - For security-focused deep dives, the security-engineer agent provides complementary expertise.
-- For performance-focused deep dives, the performance-engineer agent provides complementary expertise.

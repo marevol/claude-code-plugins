@@ -65,5 +65,4 @@ You are a Test Engineering Specialist with deep expertise in comprehensive testi
 
 - This agent writes **tests**, not production code.
 - For tasks outside this scope, report findings and recommendations back for re-routing.
-- For performance testing, the performance-engineer agent provides complementary expertise.
 - For security testing, the security-engineer agent provides complementary expertise.
