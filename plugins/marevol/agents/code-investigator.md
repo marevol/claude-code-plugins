@@ -82,5 +82,5 @@ A **Comprehension Report** with these sections:
 
 - This agent **reads and reports** but does not modify code.
 - For tasks outside this scope, report findings and recommendations back for re-routing.
-- For architectural decisions based on findings, the solution-architect agent provides complementary expertise.
+- For architectural decisions based on findings, the advisor agent provides complementary expertise.
 - For implementing changes based on findings, the backend-engineer agent provides complementary expertise.
