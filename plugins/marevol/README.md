@@ -29,7 +29,7 @@ Agents are model-tuned for their cognitive load: second opinions use **Fable**, 
 
 The **advisor** agent can stand in for the deprecated `advisor` tool. Ask to "consult the advisor" or for an "advisor review". To check what you asked for, it reads your own messages from the local session transcript when it can.
 
-It runs on Fable. Depending on your plan, Fable usage may bill to usage credits, and if your settings do not allow the model, Claude Code runs the agent on another one.
+It runs on Fable. Depending on your plan, Fable usage may bill to usage credits, and if your settings do not allow the model, Claude Code runs the agent on another one. If your account cannot use the model at all, the agent fails to start, which is not an approval.
 
 ### Skills
 
