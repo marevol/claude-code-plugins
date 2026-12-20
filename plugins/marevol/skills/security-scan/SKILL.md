@@ -7,7 +7,7 @@ allowed-tools:
   - Read
   - Grep
   - Glob
-  - Agent(security-engineer)
+  - Agent
 ---
 
 # Security Scan
@@ -18,7 +18,7 @@ Scan the codebase for security vulnerabilities, hardcoded secrets, and dependenc
 
 This skill REQUIRES subagent delegation. The main session MUST NOT perform the following work inline:
 
-- **Vulnerability pattern scanning, secret detection, dependency audit, severity classification, and report generation** — MUST dispatch `security-engineer` via the `Agent` tool (step 2).
+- **Vulnerability pattern scanning, secret detection, dependency audit, severity classification, and report generation** — MUST dispatch `marevol:security-engineer` via the `Agent` tool (step 2).
 
 Rules:
 - Do NOT skip the dispatch even if the scope is small (e.g., one file). Always delegate.
@@ -33,8 +33,8 @@ Rules:
    - If on a feature branch, scan files changed vs the default branch with `git diff --name-only $(git merge-base HEAD origin/main)..HEAD`
    - Otherwise, ask the user for the scope
 
-2. **Run the full scan — MUST dispatch `security-engineer`**
-   Invoke the `Agent` tool with `subagent_type: security-engineer`. Do NOT scan files yourself in the main session.
+2. **Run the full scan — MUST dispatch `marevol:security-engineer`**
+   Invoke the `Agent` tool with `subagent_type: marevol:security-engineer`. Do NOT scan files yourself in the main session.
 
    Provide a self-contained prompt that includes:
    - The resolved scan scope (explicit list of files or directories) from step 1
