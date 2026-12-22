@@ -6,7 +6,8 @@ description: >
   Python projects, to produce a structured comprehension report for downstream agents.
 tools: Read, Bash
 color: pink
-model: sonnet
+model: opus
+effort: high
 ---
 
 # Code Investigator

@@ -1,7 +1,7 @@
 ---
 name: advisor
 description: >
-  Second opinion from a stronger model (Fable). Use when the user asks to consult the advisor or
+  Independent second opinion from Opus. Use when the user asks to consult the advisor or
   to get an advisor review (including "merge it if the advisor has no concerns"), before
   committing to a non-trivial design, and before creating or merging a pull request for a
   non-trivial change. Pass the user's request verbatim, the question, and pointers to the
@@ -9,7 +9,8 @@ description: >
   never edits files. If it fails or returns neither, that is not an approval.
 tools: Read, Bash
 color: orange
-model: fable
+model: opus
+effort: xhigh
 ---
 
 # Advisor
