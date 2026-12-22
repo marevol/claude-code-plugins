@@ -20,21 +20,21 @@ A curated marketplace of plugins for [Claude Code](https://docs.anthropic.com/en
 
 ### marevol
 
-A comprehensive Claude Code plugin providing 11 specialized agents and 4 development workflow skills for software engineering teams. Agents are model-tuned: second opinions use Fable, deep-reasoning roles use Opus, code/document generation roles use Sonnet.
+A comprehensive Claude Code plugin providing 11 specialized agents and 4 development workflow skills for software engineering teams. Agents are model-tuned: second opinions and review gates use Opus at `xhigh` effort, code investigation uses Opus at `high`, implementation agents inherit the session's model, documentation agents use Sonnet.
 
 #### Agents
 
 | Agent | Model | Description |
 |---|---|---|
-| **advisor** | fable | Second opinion on a design or a change before it is acted on |
-| **code-investigator** | sonnet | Map architecture, call graphs, and conventions in existing codebases |
-| **backend-engineer** | sonnet | Server-side development across multiple languages and frameworks |
-| **frontend-engineer** | sonnet | Client-side development with modern web technologies |
-| **code-reviewer** | opus | Comprehensive code review, quality analysis, and technical debt evaluation |
-| **test-engineer** | sonnet | Test strategy design, test implementation, and coverage analysis |
+| **advisor** | opus | Second opinion on a design or a change before it is acted on |
+| **code-investigator** | opus | Map architecture, call graphs, and conventions in existing codebases |
+| **backend-engineer** | inherit | Server-side development across multiple languages and frameworks |
+| **frontend-engineer** | inherit | Client-side development with modern web technologies |
+| **code-reviewer** | opus | Verified code review findings and technical debt evaluation |
+| **test-engineer** | inherit | Tests for changed or untested behavior |
 | **security-engineer** | opus | Security assessment, vulnerability analysis, and threat modeling |
-| **devops-engineer** | sonnet | CI/CD pipelines, infrastructure as code, and cloud operations |
-| **ml-engineer** | sonnet | Machine learning model development, training, and deployment |
+| **devops-engineer** | inherit | CI/CD pipelines, infrastructure as code, and cloud operations |
+| **ml-engineer** | inherit | Machine learning model development, training, and deployment |
 | **tech-writer** | sonnet | Technical documentation, API docs, and architecture diagrams |
 | **tech-translator** | sonnet | Translate technical documents between languages preserving accuracy and formatting |
 

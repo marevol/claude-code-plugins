@@ -8,25 +8,25 @@ A [Claude Code](https://docs.anthropic.com/en/docs/claude-code) plugin that prov
 
 Specialized agents that Claude Code can delegate tasks to based on context:
 
-Agents are model-tuned for their cognitive load: second opinions use **Fable**, deep-reasoning roles use **Opus**, code/document generation roles use **Sonnet**.
+Agents are model-tuned for their cognitive load: second opinions and review gates use **Opus** at `xhigh` effort, code investigation uses **Opus** at `high`, implementation agents **inherit** the session's model, documentation agents use **Sonnet**. A pinned effort overrides the session's level; `xhigh` takes longer and uses more of your limits.
 
 | Agent | Model | Description |
 |---|---|---|
-| **advisor** | fable | Second opinion on a design or a change before it is acted on |
-| **code-investigator** | sonnet | Map architecture, call graphs, and conventions in existing codebases (investigation gate) |
-| **backend-engineer** | sonnet | Production-quality server-side code with Spring Boot, FastAPI, Go |
-| **frontend-engineer** | sonnet | Accessible, performant UI with React/Next.js, Vue/Nuxt, TypeScript |
-| **code-reviewer** | opus | Structured code audit reports with severity-classified findings (quality gate) |
-| **test-engineer** | sonnet | Comprehensive test suites with coverage analysis (test coverage gate) |
+| **advisor** | opus | Second opinion on a design or a change before it is acted on |
+| **code-investigator** | opus | Map architecture, call graphs, and conventions in existing codebases (investigation gate) |
+| **backend-engineer** | inherit | Production-quality server-side code with Spring Boot, FastAPI, Go |
+| **frontend-engineer** | inherit | Accessible, performant UI with React/Next.js, Vue/Nuxt, TypeScript |
+| **code-reviewer** | opus | Verified review findings by severity, with a verdict (quality gate) |
+| **test-engineer** | inherit | Tests for changed or untested behavior (test coverage gate) |
 | **security-engineer** | opus | STRIDE threat modeling and OWASP vulnerability assessment (security gate) |
-| **devops-engineer** | sonnet | Terraform modules, Dockerfiles, GitHub Actions, and monitoring configs |
-| **ml-engineer** | sonnet | ML pipelines, model serving, RAG systems, and LLM integrations |
+| **devops-engineer** | inherit | Terraform modules, Dockerfiles, GitHub Actions, and monitoring configs |
+| **ml-engineer** | inherit | ML pipelines, model serving, RAG systems, and LLM integrations |
 | **tech-writer** | sonnet | README, API docs, ADRs, and developer guides (documentation gate) |
 | **tech-translator** | sonnet | Translate technical documents between languages preserving accuracy and formatting |
 
 The **advisor** agent can stand in for the deprecated `advisor` tool. Ask to "consult the advisor" or for an "advisor review". To check what you asked for, it reads your own messages from the local session transcript when it can.
 
-It runs on Fable. Depending on your plan, Fable usage may bill to usage credits, and if your settings do not allow the model, Claude Code runs the agent on another one. If your account cannot use the model at all, the agent fails to start, which is not an approval.
+It runs on Opus at `xhigh` effort. If your settings do not allow the model, Claude Code runs the agent on another one. If your account cannot use the model, the agent may fail or run on another model; a failure is not an approval. When the session runs on an older Opus, `opus` agents run on that version.
 
 ### Skills
 
